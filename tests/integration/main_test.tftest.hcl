@@ -1,37 +1,7 @@
-# Integration Tests for Example Module
+# No integration tests, by design.
 #
-# These tests run against a real AWS provider.
-# Requires valid AWS credentials.
-#
-# Run with: terraform test -filter=tests/integration/
-#
-# WARNING: These tests create real AWS resources.
-# Costs may be incurred. Resources are cleaned up after tests.
-
-# Uncomment and configure when ready for integration testing:
-#
-# provider "aws" {
-#   region = "eu-west-1"
-# }
-#
-# variables {
-#   name        = "integration-test"
-#   environment = "dev"
-#   namespace   = "test"
-#   enabled     = true
-#   force_destroy = true  # Allow cleanup
-# }
-#
-# run "creates_real_bucket" {
-#   command = apply
-#
-#   assert {
-#     condition     = aws_s3_bucket.this[0].id != ""
-#     error_message = "S3 bucket should be created with a valid ID."
-#   }
-#
-#   assert {
-#     condition     = aws_s3_bucket.this[0].bucket == "test-dev-integration-test"
-#     error_message = "Bucket name should follow naming convention."
-#   }
-# }
+# AWS allows one default service-linked role per service per account, and many
+# accounts already have them because services create them on first use. Applying
+# this module in a shared account can therefore fail on an existing role, or
+# delete one that is in use on cleanup. Behaviour is covered by the mocked plan
+# tests in tests/unit.

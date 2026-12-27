@@ -1,7 +1,9 @@
-# -----------------------------------------------------------------------------
-# Module-Specific Variables
-#
-# Note: Standard labeling variables (enabled, namespace, tenant, environment,
-# stage, name, delimiter, attributes, tags, label_order, etc.) are provided
-# by context.tf via the tf-label module.
-# -----------------------------------------------------------------------------
+variable "roles" {
+  description = "Default AWS service-linked roles by catalog key, one per service."
+  type        = map(object({ service_name = string }))
+
+  validation {
+    condition     = length(distinct([for role in var.roles : role.service_name])) == length(var.roles)
+    error_message = "Each AWS service may own only one default service-linked role."
+  }
+}
