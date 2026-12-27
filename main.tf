@@ -3,7 +3,7 @@
 # Creates one default service-linked role per AWS service.
 # -----------------------------------------------------
 module "roles" {
-  source   = "git::https://github.com/PlatformStackPulse/tf-atom-iam-service-linked-role-aws.git?ref=91b2e0e44fb9e80d98ee49b9604d4d5e87733628"
+  source   = "git::https://github.com/PlatformStackPulse/tf-atom-iam-service-linked-role-aws.git?ref=v1.1.0"
   for_each = local.enabled ? var.roles : {}
 
   context      = module.this.context
