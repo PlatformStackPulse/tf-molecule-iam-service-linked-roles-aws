@@ -8,7 +8,7 @@ It composes [tf-atom-iam-service-linked-role-aws](https://github.com/PlatformSta
 
 ```hcl
 module "service_linked_roles" {
-  source = "git::https://github.com/PlatformStackPulse/tf-molecule-iam-service-linked-roles-aws.git?ref=<version>"
+  source = "git::https://github.com/PlatformStackPulse/tf-molecule-iam-service-linked-roles-aws.git?ref=v1.0.2"
 
   namespace   = "psp"
   environment = "dev"
@@ -65,7 +65,7 @@ No providers.
 
 | Name | Source | Version |
 |------|--------|---------|
-| <a name="module_roles"></a> [roles](#module\_roles) | git::https://github.com/PlatformStackPulse/tf-atom-iam-service-linked-role-aws.git | 91b2e0e44fb9e80d98ee49b9604d4d5e87733628 |
+| <a name="module_roles"></a> [roles](#module\_roles) | git::https://github.com/PlatformStackPulse/tf-atom-iam-service-linked-role-aws.git | v1.1.0 |
 | <a name="module_this"></a> [this](#module\_this) | git::https://github.com/PlatformStackPulse/tf-label.git | v1.0.0 |
 
 ### Resources
